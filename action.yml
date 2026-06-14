@@ -1,0 +1,19 @@
+name: 'Sinq CLI'
+description: 'Run the Sinq toolchain in your GitHub Actions pipeline'
+author: 'Veitangie'
+
+branding:
+  icon: 'terminal'
+  color: 'blue'
+
+inputs:
+  args:
+    description: 'Arguments to pass to the sinq command (including test directory)'
+    required: true
+    default: '--help'
+
+runs:
+  using: 'docker'
+  image: 'docker://ghcr.io/veitangie/sinq:latest'
+  args:
+    - ${{ inputs.args }}
